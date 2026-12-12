@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Carrito — Zyro Store</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+  <style>.icon{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}</style>
+</head>
+<body>
+  <header class="header">
+    <div class="container header-inner">
+      <a href="index.html" class="logo"><span>Zyro Store</span></a>
+      <div class="header-actions">
+        <button class="icon-btn" id="theme-toggle" aria-label="Tema">
+          <svg class="icon" id="icon-sun" viewBox="0 0 24 24" style="display:none"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+          <svg class="icon" id="icon-moon" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+        <a href="index.html" class="btn btn-ghost">Seguir comprando</a>
+      </div>
+    </div>
+  </header>
+  <main>
+    <div class="container">
+      <h1 style="font-size:1.4rem;font-weight:700;margin:28px 0 20px">Carrito</h1>
+      <div class="cart-empty" id="cart-empty">
+        <h3 style="margin-bottom:8px">Tu carrito está vacío</h3>
+        <p style="color:var(--text-muted);margin-bottom:20px;font-size:0.9rem">Agregá productos desde el catálogo.</p>
+        <a href="index.html#catalogo" class="btn btn-primary">Ver catálogo</a>
+      </div>
+      <div id="cart-content" style="display:none" class="cart-layout">
+        <div id="cart-items"></div>
+        <div>
+          <div class="stat-card" style="position:sticky;top:80px">
+            <div class="label">Total</div>
+            <div class="value" id="cart-total">$ 0</div>
+            <div class="form-group" style="margin-top:14px">
+              <label for="player-id" style="font-size:0.8rem">ID / usuario del juego (si aplica)</label>
+              <input type="text" id="player-id" maxlength="80" placeholder="Opcional según producto" style="width:100%;height:40px;padding:0 12px;border:1px solid var(--border);border-radius:8px;background:var(--bg);color:var(--text)" />
+            </div>
+            <button type="button" class="btn btn-primary" style="width:100%;margin-top:12px" id="checkout-btn">Crear pedido</button>
+            <p style="font-size:0.8rem;color:var(--text-muted);margin-top:12px">Necesitás estar logueado. El pago real (PIX / MP) se integra después.</p>
+            <p id="checkout-msg" style="font-size:0.85rem;margin-top:10px;display:none"></p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+  <script src="js/api.js"></script>
+  <script src="js/animations.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/cart.js"></script>
+  <script>
+    document.getElementById("checkout-btn").addEventListener("click", function () {
+      var msg = document.getElementById("checkout-msg");
+      msg.style.display = "none";
+      if (!ZyroAPI.getToken()) {
+        msg.style.display = "block";
+        msg.style.color = "var(--danger)";
+        msg.textContent = "Tenés que iniciar sesión para pedir.";
+        return;
+      }
+      var items = ZyroCart.list().map(function (i) {
+        return { id: i.id, qty: i.qty || 1, playerId: document.getElementById("player-id").value };
+      });
+      if (!items.length) return;
+      ZyroAPI.createOrder(items)
+        .then(function (d) {
+          ZyroCart.clear();
+          msg.style.display = "block";
+          msg.style.color = "var(--success)";
+          msg.textContent = "Pedido " + d.order.id + " creado. Estado: pendiente.";
+          if (window.ZyroUI) ZyroUI.toast("Pedido creado", "ok");
+          setTimeout(function () { location.reload(); }, 1200);
+        })
+        .catch(function (ex) {
+          msg.style.display = "block";
+          msg.style.color = "var(--danger)";
+          msg.textContent = ex.message || "No se pudo crear el pedido";
+        });
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Zyro Store — Recargas y juegos digitales</title>
+  <meta name="description" content="Recargas de Free Fire, COD Mobile, Roblox, Minecraft, gift cards Steam, PlayStation, Nintendo y más." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+  <style>
+    .icon { width: 20px; height: 20px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .icon-sm { width: 16px; height: 16px; }
+    .category-icon img {
+      width: 32px;
+      height: 32px;
+      object-fit: contain;
+    }
+    [data-theme="dark"] .category-icon img.invert-dark {
+      filter: invert(1) brightness(1.1);
+    }
+    [data-theme="dark"] .category-icon img.no-invert {
+      filter: none;
+    }
+  </style>
+</head>
+<body>
+
+  <header class="header">
+    <div class="container header-inner">
+      <button type="button" class="icon-btn menu-toggle" id="menu-toggle" aria-label="Menú">
+        <svg class="icon" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+      </button>
+      <a href="index.html" class="logo"><span>Zyro Store</span></a>
+
+      <div class="search-bar">
+        <input type="search" placeholder="Buscar Free Fire, Roblox, Steam..." aria-label="Buscar" />
+        <button type="button" aria-label="Buscar">
+          <svg class="icon icon-sm" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        </button>
+      </div>
+
+      <div class="header-actions">
+        <button class="icon-btn" id="theme-toggle" aria-label="Cambiar tema" title="Tema">
+          <svg class="icon" id="icon-sun" viewBox="0 0 24 24" style="display:none"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+          <svg class="icon" id="icon-moon" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+        <button class="icon-btn" aria-label="Favoritos" title="Favoritos">
+          <svg class="icon" viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+        </button>
+        <a href="carrito.html" class="icon-btn" aria-label="Carrito" title="Carrito">
+          <span class="badge" data-cart-badge style="display:none"></span>
+          <svg class="icon" viewBox="0 0 24 24"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+        </a>
+        <a href="login.html" class="btn btn-ghost">Entrar</a>
+        <a href="register.html" class="btn btn-primary">Registrarse</a>
+      </div>
+    </div>
+  </header>
+
+  <nav class="nav-categories">
+    <div class="container nav-categories-inner">
+      <a href="index.html" class="nav-cat active">Inicio</a>
+      <a href="#categorias" class="nav-cat">Minecraft</a>
+      <a href="#categorias" class="nav-cat">Free Fire</a>
+      <a href="#categorias" class="nav-cat">COD Mobile</a>
+      <a href="#categorias" class="nav-cat">Blood Strike</a>
+      <a href="#categorias" class="nav-cat">Roblox</a>
+      <a href="#categorias" class="nav-cat">Gift Cards</a>
+      <a href="#categorias" class="nav-cat">Steam</a>
+      <a href="#categorias" class="nav-cat">Nintendo</a>
+      <a href="#categorias" class="nav-cat">PlayStation</a>
+      <a href="#categorias" class="nav-cat">Play Store</a>
+      <a href="#categorias" class="nav-cat">Tigo</a>
+      <a href="#categorias" class="nav-cat">Bigo</a>
+    </div>
+  </nav>
+
+  <main>
+    <section class="hero reveal">
+      <div class="container">
+        <div class="hero-banner">
+          <div class="hero-content">
+            <h1>Recargas y gift cards</h1>
+            <p>Free Fire, COD Mobile, Roblox, Minecraft, Steam, PlayStation y más. Pagás y lo recibís en tu cuenta.</p>
+            <div class="hero-actions">
+              <a href="#categorias" class="btn btn-primary">Ver categorías</a>
+              <a href="login.html" class="btn btn-outline">Entrar</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="categorias" class="reveal">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title">Categorías</h2>
+        </div>
+        <div class="categories-grid">
+          <a href="#" class="category-card">
+            <div class="category-icon"><img class="invert-dark" src="assets/icons/minecraft.svg" alt="" width="32" height="32" /></div>
+            <span>Minecraft</span>
+          </a>
+          <a href="#" class="category-card">
+            <div class="category-icon"><img class="no-invert" src="assets/icons/freefire.png" alt="" width="32" height="32" /></div>
+            <span>Free Fire</span>
+          </a>
+          <a href="#" class="category-card">
+            <div class="category-icon"><img class="no-invert" src="assets/icons/codm.png" alt="" width="32" height="32" /></div>
+            <span>COD Mobile</span>
+          </a>
+          <a href="#" class="category-card">
+            <div class="category-icon"><img class="invert-dark" src="assets/icons/bloodstrike.svg" alt="" width="32" height="32" /></div>
+            <span>Blood Strike</span>
+          </a>
+          <a href="#" class="category-card">
+            <div class="category-icon"><img class="invert-dark" src="assets/icons/roblox.svg" alt="" width="32" height="32" /></div>
+            <span>Roblox</span>
+          </a>
+          <a href="#" class="category-card">
+            <div class="category-icon"><img class="invert-dark" src="assets/icons/giftcards.svg" alt="" width="32" height="32" /></div>
+            <span>Gift Cards</span>
+          </a>
+          <a href="#" class="category-card">
+            <div class="category-icon"><img class="invert-dark" src="assets/icons/steam.svg" alt="" width="32" height="32" /></div>
+            <span>Steam</span>
+          </a>
+          <a href="#" class="category-card">
+            <div class="category-icon"><img class="invert-dark" src="assets/icons/nintendo.svg" alt="" width="32" height="32" /></div>
+            <span>Nintendo</span>
+          </a>
+          <a href="#" class="category-card">
+            <div class="category-icon"><img class="invert-dark" src="assets/icons/playstation.svg" alt="" width="32" height="32" /></div>
+            <span>PlayStation</span>
+          </a>
+          <a href="#" class="category-card">
+            <div class="category-icon"><img class="invert-dark" src="assets/icons/playstore.svg" alt="" width="32" height="32" /></div>
+            <span>Play Store</span>
+          </a>
+          <a href="#" class="category-card">
+            <div class="category-icon"><img class="invert-dark" src="assets/icons/tigo.svg" alt="" width="32" height="32" /></div>
+            <span>Tigo</span>
+          </a>
+          <a href="#" class="category-card">
+            <div class="category-icon"><img class="no-invert" src="assets/icons/bigo.png" alt="" width="32" height="32" /></div>
+            <span>Bigo</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="catalogo">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title">Productos</h2>
+        </div>
+        <div id="products-root">
+          <div class="empty-state"><p style="color:var(--text-muted)">Cargando productos…</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="trust-grid">
+          <div class="trust-card">
+            <div class="icon">1</div>
+            <h4>Elegís el producto</h4>
+            <p>Recarga, gift card o cuenta. Indicás el ID o el correo que haga falta.</p>
+          </div>
+          <div class="trust-card">
+            <div class="icon">2</div>
+            <h4>Pagás como quieras</h4>
+            <p>Métodos locales y tarjetas. El precio se ve antes de confirmar.</p>
+          </div>
+          <div class="trust-card">
+            <div class="icon">3</div>
+            <h4>Te llega el pedido</h4>
+            <p>La mayoría se entrega en minutos. Seguís el estado desde tu cuenta.</p>
+          </div>
+          <div class="trust-card">
+            <div class="icon">?</div>
+            <h4>Si hay un problema</h4>
+            <p>Escribís por el chat del pedido y lo resolvemos con vos.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="index.html" class="logo"><span>Zyro Store</span></a>
+          <p>Recargas de juegos y gift cards. Enfocados en entrega rápida y soporte claro.</p>
+        </div>
+        <div class="footer-col">
+          <h5>Productos</h5>
+          <ul>
+            <li><a href="#categorias">Minecraft</a></li>
+            <li><a href="#categorias">Free Fire</a></li>
+            <li><a href="#categorias">COD Mobile</a></li>
+            <li><a href="#categorias">Roblox</a></li>
+            <li><a href="#categorias">Steam</a></li>
+            <li><a href="#categorias">PlayStation</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h5>Cuenta</h5>
+          <ul>
+            <li><a href="login.html">Entrar</a></li>
+            <li><a href="register.html">Registrarse</a></li>
+            <li><a href="#">Pedidos</a></li>
+            <li><a href="#">Billetera</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h5>Legal</h5>
+          <ul>
+            <li><a href="terminos.html">Términos</a></li>
+            <li><a href="privacidad.html">Privacidad</a></li>
+            <li><a href="cookies.html">Cookies</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 Zyro Store</span>
+        <div class="footer-links">
+          <a href="terminos.html">Términos</a>
+          <a href="privacidad.html">Privacidad</a>
+          <a href="cookies.html">Cookies</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <div class="cookie-banner" id="cookie-banner" role="dialog" aria-label="Cookies">
+    <div class="cookie-inner">
+      <p class="cookie-text">
+        Usamos cookies para el funcionamiento del sitio y recordar tu tema.
+        Más detalle en la <a href="cookies.html">política de cookies</a>.
+      </p>
+      <div class="cookie-actions">
+        <button type="button" class="btn btn-outline" id="cookie-reject">Solo necesarias</button>
+        <button type="button" class="btn btn-primary" id="cookie-accept">Aceptar</button>
+      </div>
+    </div>
+  </div>
+
+  
+  <div class="mobile-nav" id="mobile-nav" aria-hidden="true">
+    <button type="button" class="icon-btn mobile-nav-close" id="menu-close" aria-label="Cerrar">✕</button>
+    <a href="index.html">Inicio</a>
+    <a href="#categorias">Categorías</a>
+    <a href="carrito.html">Carrito</a>
+    <a href="soporte.html">Soporte</a>
+    <a href="login.html">Entrar</a>
+    <a href="register.html">Registrarse</a>
+    <a href="terminos.html">Términos</a>
+    <a href="admin.html">Admin</a>
+  </div>
+
+  <a href="soporte.html" class="float-support" title="Soporte" aria-label="Soporte">?</a>
+  <script src="js/api.js"></script>
+  <script src="js/animations.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/cart.js"></script>
+
+  <script>
+  (function () {
+    var root = document.getElementById("products-root");
+    if (!root || !window.ZyroAPI) return;
+    ZyroAPI.products()
+      .then(function (data) {
+        var list = data.products || [];
+        if (!list.length) {
+          root.innerHTML = '<div class="empty-state"><h3>Sin productos</h3><p>No hay ítems activos en el catálogo.</p></div>';
+          return;
+        }
+        root.innerHTML =
+          '<div class="products-grid">' +
+          list
+            .map(function (p) {
+              return (
+                '<article class="product-card reveal">' +
+                '<div class="product-body">' +
+                '<div class="product-cat">' +
+                (p.category || "") +
+                "</div>" +
+                '<h3 class="product-title">' +
+                p.name +
+                "</h3>" +
+                '<p style="font-size:0.85rem;color:var(--text-muted);margin-bottom:12px">' +
+                (p.description || "") +
+                "</p>" +
+                '<div style="display:flex;align-items:center;justify-content:space-between;gap:8px">' +
+                '<span class="product-price">$ ' +
+                Number(p.price).toLocaleString("es") +
+                "</span>" +
+                '<button type="button" class="btn btn-primary" style="height:36px;padding:0 12px;font-size:0.8rem" data-add="' +
+                p.id +
+                '" data-name="' +
+                p.name.replace(/"/g, "&quot;") +
+                '" data-price="' +
+                p.price +
+                '">Agregar</button>' +
+                "</div></div></article>"
+              );
+            })
+            .join("") +
+          "</div>";
+        if (window.ZyroUI) ZyroUI.reveal();
+        root.querySelectorAll("[data-add]").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            if (window.ZyroCart) {
+              ZyroCart.add({
+                id: btn.getAttribute("data-add"),
+                name: btn.getAttribute("data-name"),
+                price: Number(btn.getAttribute("data-price")),
+              });
+              if (window.ZyroUI) ZyroUI.toast("Agregado al carrito", "ok");
+            }
+          });
+        });
+      })
+      .catch(function () {
+        root.innerHTML =
+          '<div class="empty-state"><h3>No se pudo cargar el catálogo</h3><p>Levantá el servidor (npm start) para ver los productos.</p></div>';
+      });
+  })();
+  </script>
+
+</body>
+</html>

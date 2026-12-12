@@ -1,0 +1,18 @@
+[
+  {"id":"mc-java","name":"Minecraft Java & Bedrock","category":"Minecraft","price":4990,"description":"Acceso Java y Bedrock. Entrega digital.","active":true},
+  {"id":"mc-java-only","name":"Minecraft Java","category":"Minecraft","price":4490,"description":"Edición Java. Entrega digital.","active":true},
+  {"id":"ff-1080","name":"Free Fire 1080 diamantes","category":"Free Fire","price":3190,"description":"Recarga por ID de jugador.","active":true},
+  {"id":"ff-2200","name":"Free Fire 2200 diamantes","category":"Free Fire","price":5990,"description":"Recarga por ID de jugador.","active":true},
+  {"id":"codm-cp1","name":"COD Mobile CP — pack básico","category":"COD Mobile","price":2490,"description":"CP por ID de cuenta.","active":true},
+  {"id":"codm-cp2","name":"COD Mobile CP — pack medio","category":"COD Mobile","price":4990,"description":"CP por ID de cuenta.","active":true},
+  {"id":"bs-pack1","name":"Blood Strike — pack monedas","category":"Blood Strike","price":2790,"description":"Recarga in-game.","active":true},
+  {"id":"rbx-800","name":"800 Robux","category":"Roblox","price":2490,"description":"Robux por usuario de Roblox.","active":true},
+  {"id":"rbx-1700","name":"1700 Robux","category":"Roblox","price":4890,"description":"Robux por usuario de Roblox.","active":true},
+  {"id":"steam-10","name":"Steam Wallet 10 USD","category":"Steam","price":9490,"description":"Código Steam.","active":true},
+  {"id":"steam-20","name":"Steam Wallet 20 USD","category":"Steam","price":18900,"description":"Código Steam.","active":true},
+  {"id":"psn-10","name":"PlayStation Store 10 USD","category":"PlayStation","price":9990,"description":"Gift card PSN.","active":true},
+  {"id":"nin-10","name":"Nintendo eShop 10 USD","category":"Nintendo","price":9990,"description":"Código eShop.","active":true},
+  {"id":"gp-10","name":"Google Play 10 USD","category":"Play Store","price":9990,"description":"Gift card Google Play.","active":true},
+  {"id":"tigo-recarga","name":"Tigo — recarga saldo","category":"Tigo","price":5000,"description":"Recarga a número Tigo.","active":true},
+  {"id":"bigo-diamonds","name":"Bigo Live — diamantes","category":"Bigo","price":3500,"description":"Diamantes Bigo por ID.","active":true}
+]

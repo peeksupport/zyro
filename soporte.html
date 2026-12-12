@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Soporte — Zyro Store</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+  <style>
+    .icon { width: 20px; height: 20px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <div class="container header-inner">
+      <a href="index.html" class="logo"><span>Zyro Store</span></a>
+      <div class="header-actions">
+        <button class="icon-btn" id="theme-toggle" aria-label="Tema">
+          <svg class="icon" id="icon-sun" viewBox="0 0 24 24" style="display:none"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+          <svg class="icon" id="icon-moon" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+        <a href="index.html" class="btn btn-ghost">Tienda</a>
+        <a href="login.html" class="btn btn-primary">Entrar</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="container" style="padding:36px 20px 64px">
+      <h1 style="font-size:1.6rem;font-weight:700;letter-spacing:-0.03em;margin-bottom:8px">Centro de ayuda</h1>
+      <p style="color:var(--text-muted);margin-bottom:32px;max-width:480px">Respuestas frecuentes y formas de contactarnos si tu pedido no llegó o tenés un problema con el pago.</p>
+
+      <div class="support-grid">
+        <a href="#faq" class="support-card">
+          <h3>Preguntas frecuentes</h3>
+          <p>Entregas, pagos, reembolsos y cuentas.</p>
+        </a>
+        <a href="login.html" class="support-card">
+          <h3>Mis pedidos</h3>
+          <p>Entrá a tu cuenta para ver el estado de cada compra.</p>
+        </a>
+        <div class="support-card">
+          <h3>Chat de soporte</h3>
+          <p>Disponible cuando el sistema de mensajería esté activo. Por ahora usá el correo de contacto.</p>
+        </div>
+      </div>
+
+      <h2 id="faq" class="section-title" style="margin-bottom:16px">Preguntas frecuentes</h2>
+      <div class="faq-list">
+        <div class="faq-item open">
+          <button type="button" class="faq-toggle">¿Cuánto tarda la entrega? <span class="chevron">▾</span></button>
+          <div class="faq-body">La mayoría de las recargas y códigos se entregan en pocos minutos después de confirmar el pago. Algunos productos requieren revisión manual y pueden demorar más. El estado se actualiza en tu panel de pedidos.</div>
+        </div>
+        <div class="faq-item">
+          <button type="button" class="faq-toggle">¿Qué pasa si no recibí el producto? <span class="chevron">▾</span></button>
+          <div class="faq-body">Revisá la carpeta de spam y el historial de pedidos. Si pasó el tiempo estimado y sigue pendiente, abrí el pedido y contactá soporte con el número de orden. No compartas contraseñas de tus juegos con nadie.</div>
+        </div>
+        <div class="faq-item">
+          <button type="button" class="faq-toggle">¿Puedo pedir reembolso? <span class="chevron">▾</span></button>
+          <div class="faq-body">Los productos digitales ya entregados suelen no admitir devolución, salvo error de nuestra parte (producto incorrecto o no entregado). Cada caso se evalúa según los términos y la ley aplicable.</div>
+        </div>
+        <div class="faq-item">
+          <button type="button" class="faq-toggle">¿Qué datos necesito para recargar? <span class="chevron">▾</span></button>
+          <div class="faq-body">Depende del juego: a veces el ID de jugador, el correo de la cuenta o un código de invitado. En la ficha de cada producto se indica qué dato pedir. Nunca te vamos a pedir la contraseña de tu cuenta del juego por chat.</div>
+        </div>
+        <div class="faq-item">
+          <button type="button" class="faq-toggle">¿Los pagos son seguros? <span class="chevron">▾</span></button>
+          <div class="faq-body">Los pagos se procesan mediante proveedores externos (por ejemplo PIX, Mercado Pago o pasarelas de tarjetas). Nosotros no guardamos el número completo de tu tarjeta. Usá siempre la web o app oficial de Zyro Store.</div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-bottom" style="border:none;padding-top:0">
+        <span>© 2026 Zyro Store</span>
+        <div class="footer-links">
+          <a href="terminos.html">Términos</a>
+          <a href="privacidad.html">Privacidad</a>
+          <a href="soporte.html">Soporte</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+  <script>
+    document.querySelectorAll('.faq-toggle').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var item = btn.closest('.faq-item');
+        var wasOpen = item.classList.contains('open');
+        document.querySelectorAll('.faq-item').forEach(function (el) { el.classList.remove('open'); });
+        if (!wasOpen) item.classList.add('open');
+      });
+    });
+  </script>
+</body>
+</html>

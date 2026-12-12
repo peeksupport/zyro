@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Admin — Zyro Store</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+  <style>.icon{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}</style>
+</head>
+<body>
+  <div class="admin-layout">
+    <aside class="admin-sidebar">
+      <a href="index.html" class="logo"><span>Zyro Store</span></a>
+      <nav class="admin-nav">
+        <a href="admin.html" class="active">Dashboard</a>
+        <a href="index.html">Tienda</a>
+        <a href="#" id="logout-admin">Cerrar sesión</a>
+      </nav>
+    </aside>
+    <div class="admin-main">
+      <div class="admin-top">
+        <h1>Dashboard</h1>
+        <button class="icon-btn" id="theme-toggle" aria-label="Tema">
+          <svg class="icon" id="icon-sun" viewBox="0 0 24 24" style="display:none"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+          <svg class="icon" id="icon-moon" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+      </div>
+      <p id="admin-gate" style="color:var(--text-muted);margin-bottom:20px">Verificando acceso…</p>
+      <div id="admin-body" style="display:none">
+        <div class="stats-grid">
+          <div class="stat-card"><div class="label">Pedidos</div><div class="value" id="st-orders">0</div></div>
+          <div class="stat-card"><div class="label">Pendientes</div><div class="value" id="st-pending">0</div></div>
+          <div class="stat-card"><div class="label">Usuarios</div><div class="value" id="st-users">0</div></div>
+          <div class="stat-card"><div class="label">Ingresos completados</div><div class="value" id="st-rev">$ 0</div></div>
+        </div>
+        <h2 class="section-title" style="font-size:1.05rem;margin-bottom:12px">Pedidos</h2>
+        <div class="admin-table-wrap">
+          <table class="admin-table">
+            <thead><tr><th>ID</th><th>Total</th><th>Estado</th><th>Fecha</th><th></th></tr></thead>
+            <tbody id="orders-body"><tr><td colspan="5">Cargando…</td></tr></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script src="js/api.js"></script>
+  <script src="js/main.js"></script>
+  <script>
+    function badge(s) {
+      var c = s === "completed" ? "done" : s === "cancelled" ? "cancel" : "pending";
+      return '<span class="badge-status ' + c + '">' + s + "</span>";
+    }
+    function load() {
+      ZyroAPI.me()
+        .then(function (d) {
+          if (d.user.role !== "admin") throw new Error("forbidden");
+          document.getElementById("admin-gate").style.display = "none";
+          document.getElementById("admin-body").style.display = "block";
+          return Promise.all([ZyroAPI.adminStats(), ZyroAPI.adminOrders()]);
+        })
+        .then(function (pair) {
+          var st = pair[0], orders = pair[1].orders || [];
+          document.getElementById("st-orders").textContent = st.ordersTotal;
+          document.getElementById("st-pending").textContent = st.pending;
+          document.getElementById("st-users").textContent = st.users;
+          document.getElementById("st-rev").textContent = "$ " + Number(st.revenue).toLocaleString("es");
+          var tb = document.getElementById("orders-body");
+          if (!orders.length) {
+            tb.innerHTML = '<tr><td colspan="5" style="text-align:center;color:var(--text-muted)">Sin pedidos</td></tr>';
+            return;
+          }
+          tb.innerHTML = orders
+            .map(function (o) {
+              return (
+                "<tr><td>" +
+                o.id +
+                "</td><td>$ " +
+                Number(o.total).toLocaleString("es") +
+                "</td><td>" +
+                badge(o.status) +
+                "</td><td>" +
+                (o.createdAt || "").slice(0, 16).replace("T", " ") +
+                '</td><td><button type="button" class="btn btn-outline" style="height:32px;font-size:0.75rem" data-complete="' +
+                o.id +
+                '">Completar</button></td></tr>'
+              );
+            })
+            .join("");
+          tb.querySelectorAll("[data-complete]").forEach(function (btn) {
+            btn.addEventListener("click", function () {
+              ZyroAPI.adminSetOrder(btn.getAttribute("data-complete"), "completed").then(load);
+            });
+          });
+        })
+        .catch(function () {
+          document.getElementById("admin-gate").innerHTML =
+            'Acceso denegado. <a href="login.html">Iniciá sesión</a> con una cuenta admin (el primer registro es admin).';
+        });
+    }
+    load();
+    document.getElementById("logout-admin").addEventListener("click", function (e) {
+      e.preventDefault();
+      ZyroAPI.logout().then(function () {
+        location.href = "login.html";
+      });
+    });
+  </script>
+</body>
+</html>
