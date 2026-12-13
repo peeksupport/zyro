@@ -107,6 +107,18 @@
       form.classList.toggle("open");
       if (form.classList.contains("open")) main.input.focus(); else main.close();
     });
+    document.addEventListener("click", function (e) {
+      if (!form.classList.contains("open")) return;
+      if (form.contains(e.target) || (toggle && toggle.contains(e.target))) return;
+      form.classList.remove("open");
+      main.close();
+    });
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && form.classList.contains("open")) {
+        form.classList.remove("open");
+        main.close();
+      }
+    });
     // Atajo: "/" enfoca la búsqueda (si no se está escribiendo en otro campo)
     document.addEventListener("keydown", function (e) {
       var t = e.target, typing = t && (/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName) || t.isContentEditable);

@@ -50,7 +50,7 @@
     $("#rail").innerHTML = data.categories.map(function (c) {
       var brand = { "free-fire": 1, "cod-mobile": 1, "blood-strike": 1 };
       var icon = brand[c.id]
-        ? '<img class="glyph-img" src="/assets/icons/brands/' + ZY.esc(c.id) + '.svg" alt="" width="28" height="28" />'
+        ? '<img class="glyph-img" src="/assets/icons/brands/' + ZY.esc(c.id) + '.png" alt="" width="28" height="28" />'
         : '<svg class="glyph" aria-hidden="true"><use href="/assets/icons/sprite.svg#' + ZY.esc(c.glyph) + '"/></svg>';
       return '<button type="button" class="cat" data-tile="' + ZY.esc(c.color) + '" data-cat="' + c.id + '" aria-pressed="' + (state.cat === c.id) + '">' +
         icon +

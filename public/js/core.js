@@ -239,7 +239,7 @@
     var id = cat && cat.id ? cat.id : "";
     var brand = { "free-fire": 1, "cod-mobile": 1, "blood-strike": 1 };
     if (brand[id]) {
-      return '<span class="tile tile-brand" data-tile="' + ZY.esc(color) + '"><img src="/assets/icons/brands/' + ZY.esc(id) + '.svg" alt="" width="28" height="28" /></span>';
+      return '<span class="tile tile-brand" data-tile="' + ZY.esc(color) + '"><img src="/assets/icons/brands/' + ZY.esc(id) + '.png" alt="" width="28" height="28" /></span>';
     }
     return '<span class="tile" data-tile="' + ZY.esc(color) + '"><svg class="glyph" aria-hidden="true"><use href="' + SPRITE + "#" + ZY.esc(cat ? cat.glyph : "gamepad") + '"/></svg></span>';
   };
