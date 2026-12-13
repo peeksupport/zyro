@@ -1,13 +1,101 @@
 [
-  {"id":"minecraft","name":"Minecraft","group":"games","glyph":"minecraft","color":"#4c9a5f","order":1,"active":true},
-  {"id":"free-fire","name":"Free Fire","group":"games","glyph":"free-fire","color":"#f26a1b","order":2,"active":true},
-  {"id":"cod-mobile","name":"COD Mobile","group":"games","glyph":"cod-mobile","color":"#1f2024","order":3,"active":true},
-  {"id":"blood-strike","name":"Blood Strike","group":"games","glyph":"blood-strike","color":"#c8283a","order":4,"active":true},
-  {"id":"roblox","name":"Roblox","group":"games","glyph":"roblox","color":"#2d2f36","order":5,"active":true},
-  {"id":"steam","name":"Steam","group":"giftcards","glyph":"steam","color":"#1b3350","order":6,"active":true},
-  {"id":"playstation","name":"PlayStation","group":"giftcards","glyph":"playstation","color":"#0f4ea8","order":7,"active":true},
-  {"id":"nintendo","name":"Nintendo","group":"giftcards","glyph":"nintendo","color":"#d6212c","order":8,"active":true},
-  {"id":"play-store","name":"Play Store","group":"giftcards","glyph":"play-store","color":"#0b7a63","order":9,"active":true},
-  {"id":"tigo","name":"Tigo","group":"topups","glyph":"tigo","color":"#0a3a8c","order":10,"active":true},
-  {"id":"bigo","name":"Bigo Live","group":"topups","glyph":"bigo","color":"#0e9fb0","order":11,"active":true}
+  {
+    "id": "minecraft",
+    "name": "Minecraft",
+    "group": "games",
+    "glyph": "minecraft",
+    "color": "#4c9a5f",
+    "order": 1,
+    "active": true
+  },
+  {
+    "id": "free-fire",
+    "name": "Free Fire",
+    "group": "games",
+    "glyph": "free-fire",
+    "color": "#ff6b00",
+    "order": 2,
+    "active": true
+  },
+  {
+    "id": "cod-mobile",
+    "name": "COD Mobile",
+    "group": "games",
+    "glyph": "cod-mobile",
+    "color": "#111111",
+    "order": 3,
+    "active": true
+  },
+  {
+    "id": "blood-strike",
+    "name": "Blood Strike",
+    "group": "games",
+    "glyph": "blood-strike",
+    "color": "#e11d2e",
+    "order": 4,
+    "active": true
+  },
+  {
+    "id": "roblox",
+    "name": "Roblox",
+    "group": "games",
+    "glyph": "roblox",
+    "color": "#2d2f36",
+    "order": 5,
+    "active": true
+  },
+  {
+    "id": "steam",
+    "name": "Steam",
+    "group": "giftcards",
+    "glyph": "steam",
+    "color": "#1b3350",
+    "order": 6,
+    "active": true
+  },
+  {
+    "id": "playstation",
+    "name": "PlayStation",
+    "group": "giftcards",
+    "glyph": "playstation",
+    "color": "#0f4ea8",
+    "order": 7,
+    "active": true
+  },
+  {
+    "id": "nintendo",
+    "name": "Nintendo",
+    "group": "giftcards",
+    "glyph": "nintendo",
+    "color": "#d6212c",
+    "order": 8,
+    "active": true
+  },
+  {
+    "id": "play-store",
+    "name": "Play Store",
+    "group": "giftcards",
+    "glyph": "play-store",
+    "color": "#0b7a63",
+    "order": 9,
+    "active": true
+  },
+  {
+    "id": "tigo",
+    "name": "Tigo",
+    "group": "topups",
+    "glyph": "tigo",
+    "color": "#0a3a8c",
+    "order": 10,
+    "active": true
+  },
+  {
+    "id": "bigo",
+    "name": "Bigo Live",
+    "group": "topups",
+    "glyph": "bigo",
+    "color": "#0e9fb0",
+    "order": 11,
+    "active": true
+  }
 ]

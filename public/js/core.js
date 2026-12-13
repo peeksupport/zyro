@@ -235,7 +235,13 @@
 
   /* ───── Tarjeta de producto (voucher) ───── */
   ZY.tile = function (cat) {
-    return '<span class="tile" data-tile="' + ZY.esc(cat ? cat.color : "#3646ff") + '"><svg class="glyph" aria-hidden="true"><use href="' + SPRITE + "#" + ZY.esc(cat ? cat.glyph : "gamepad") + '"/></svg></span>';
+    var color = cat && cat.color ? cat.color : "#3646ff";
+    var id = cat && cat.id ? cat.id : "";
+    var brand = { "free-fire": 1, "cod-mobile": 1, "blood-strike": 1 };
+    if (brand[id]) {
+      return '<span class="tile tile-brand" data-tile="' + ZY.esc(color) + '"><img src="/assets/icons/brands/' + ZY.esc(id) + '.svg" alt="" width="28" height="28" /></span>';
+    }
+    return '<span class="tile" data-tile="' + ZY.esc(color) + '"><svg class="glyph" aria-hidden="true"><use href="' + SPRITE + "#" + ZY.esc(cat ? cat.glyph : "gamepad") + '"/></svg></span>';
   };
   ZY.card = function (p, cat, i) {
     var needs = p.input && p.input !== "none";
