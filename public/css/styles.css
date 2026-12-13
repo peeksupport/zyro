@@ -1022,3 +1022,49 @@ input[type="search"]::-webkit-search-cancel-button, input[type="search"]::-webki
   .plat-card .plat-icon { width: 42px; height: 42px; }
   .plat-card .plat-hook { font-size: 0.7rem; min-height: 2.6em; }
 }
+
+/* ───── Móvil: catálogo en grilla compacta de 4 columnas + footer en columnas ───── */
+@media (max-width: 760px) {
+  .grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px 8px; }
+  .voucher { border-radius: 14px; }
+  .voucher:hover { box-shadow: none; border-color: var(--line-strong); }
+  /* arriba queda una franja reservada: corazón a la izquierda, etiqueta a la derecha */
+  .voucher-main { gap: 8px; padding: 26px 4px 2px; align-items: center; text-align: center; }
+  .voucher-top { justify-content: center; }
+  .voucher-top .tile { width: 52px; height: 52px; border-radius: 15px; }
+  .voucher-top .tile .glyph { width: 28px; height: 28px; min-width: 0; min-height: 0; }
+  .voucher-top .badge { position: absolute; top: 6px; right: 3px; padding: 1px 4px; font-size: 0.46rem; letter-spacing: 0; line-height: 1.35; white-space: nowrap; }
+  .voucher-cat, .voucher p, .voucher-cut { display: none; }
+  .voucher h3 {
+    font-size: 0.72rem; line-height: 1.22; letter-spacing: -0.01em; font-weight: 700;
+    overflow-wrap: break-word; display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden;
+  }
+  .voucher-stub { flex-direction: column; align-items: stretch; gap: 7px; padding: 4px 6px 9px; text-align: center; }
+  .voucher-stub .price { font-size: 0.86rem; letter-spacing: -0.02em; white-space: nowrap; }
+  .voucher-stub .price s { font-size: 0.62rem; margin-bottom: 2px; }
+  .voucher-stub .btn-sm { height: 30px; padding: 0 4px; font-size: 0.7rem; border-radius: 9px; }
+  .voucher-stub .fav { position: absolute; top: 3px; left: 1px; width: 26px; height: 26px; border-radius: 9px; z-index: 1; }
+  .voucher-stub .fav svg { width: 16px; height: 16px; min-width: 0; min-height: 0; }
+  .voucher.is-skel { min-height: 170px; padding: 8px; }
+
+  /* Footer */
+  .footer { margin-top: 40px; padding: 30px 0 22px; }
+  .footer-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px 12px; margin-bottom: 22px; }
+  .footer-brand { grid-column: 1 / -1; padding-bottom: 20px; border-bottom: 1px solid var(--line); }
+  .footer-brand p { max-width: 32ch; font-size: 0.88rem; margin-top: 8px; }
+  .footer h4 { font-size: 0.7rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); margin-bottom: 6px; }
+  .footer li { margin-bottom: 0; }
+  .footer li a, .footer li button { display: block; padding: 6px 0; font-size: 0.88rem; line-height: 1.3; text-align: left; }
+  .footer-bottom { flex-direction: column; gap: 4px; padding-top: 16px; font-size: 0.78rem; }
+}
+@media (max-width: 340px) {
+  .voucher h3 { font-size: 0.64rem; }
+  .voucher-top .tile { width: 46px; height: 46px; }
+  .voucher-top .badge { font-size: 0.42rem; right: 2px; }
+  .voucher-stub .fav { width: 22px; height: 22px; left: 0; }
+  .voucher-stub { padding-left: 3px; padding-right: 3px; }
+  .voucher-stub .price { font-size: 0.72rem; letter-spacing: -0.03em; }
+  .voucher-stub .btn-sm { font-size: 0.64rem; }
+  .seg button { padding: 0 6px; font-size: 0.8rem; }
+  .footer li a, .footer li button { font-size: 0.82rem; }
+}
