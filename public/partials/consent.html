@@ -1,0 +1,17 @@
+<section class="consent" id="consent" aria-labelledby="consent-title" hidden>
+  <h2 id="consent-title">Tu privacidad, tu elección</h2>
+  <p>Usamos almacenamiento propio para que la tienda funcione (sesión y carrito). Si querés, también guardamos tu tema y tus favoritos. No usamos cookies de publicidad. <a href="/cookies">Ver detalle</a></p>
+  <div class="consent-actions">
+    <button type="button" class="btn btn-outline" id="consent-reject">Solo necesarias</button>
+    <button type="button" class="btn btn-outline" id="consent-accept">Aceptar todas</button>
+    <button type="button" class="link" id="consent-config">Elegir cuáles</button>
+  </div>
+</section>
+<dialog id="consent-dialog" aria-labelledby="consent-dlg-title">
+  <div class="dlg-head"><h2 id="consent-dlg-title">Preferencias de cookies</h2><button type="button" class="icon-btn" data-close aria-label="Cerrar"><svg class="ico"><use href="/assets/icons/sprite.svg#x"/></svg></button></div>
+  <div class="dlg-body">
+    <div class="pref"><div><strong>Necesarias</strong><span>Mantienen tu sesión iniciada, guardan el carrito y recuerdan esta elección. Sin ellas la tienda no funciona.</span></div><label class="switch"><input type="checkbox" checked disabled aria-label="Necesarias (siempre activas)" /><i></i></label></div>
+    <div class="pref"><div><strong>Preferencias</strong><span>Recuerdan tu tema claro u oscuro y los productos que marcás como favoritos en este dispositivo.</span></div><label class="switch"><input type="checkbox" id="pref-prefs" aria-label="Preferencias" /><i></i></label></div>
+  </div>
+  <div class="dlg-foot"><button type="button" class="btn btn-outline" data-close>Cancelar</button><button type="button" class="btn btn-primary" id="consent-save">Guardar elección</button></div>
+</dialog>

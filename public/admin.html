@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="light">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Panel — Zyro Store</title>
+<meta name="robots" content="noindex, nofollow" />
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="/css/styles.css" />
+<link rel="stylesheet" href="/css/admin.css" />
+<script src="/js/theme-init.js"></script>
+</head>
+<body data-page="admin">
+<div class="adm">
+  <aside class="adm-side">
+    <a href="/" class="logo"><span class="logo-mark"><svg viewBox="0 0 24 24" fill="none" stroke="#ffc93c" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6h12L8 18h12"/></svg></span>zyro<span class="pill">panel</span></a>
+    <nav class="adm-nav" id="adm-nav" aria-label="Secciones del panel">
+      <a href="#resumen" data-s="resumen"><svg class="ico"><use href="/assets/icons/sprite.svg#activity"/></svg>Resumen</a>
+      <a href="#pedidos" data-s="pedidos"><svg class="ico"><use href="/assets/icons/sprite.svg#receipt"/></svg>Pedidos<span class="nav-count" id="nav-pending" hidden></span></a>
+      <a href="#productos" data-s="productos"><svg class="ico"><use href="/assets/icons/sprite.svg#package"/></svg>Productos</a>
+      <a href="#categorias" data-s="categorias"><svg class="ico"><use href="/assets/icons/sprite.svg#layout-grid"/></svg>Categorías</a>
+      <a href="#usuarios" data-s="usuarios"><svg class="ico"><use href="/assets/icons/sprite.svg#users"/></svg>Usuarios</a>
+      <a href="#actividad" data-s="actividad"><svg class="ico"><use href="/assets/icons/sprite.svg#history"/></svg>Actividad</a>
+    </nav>
+    <div class="adm-foot">
+      <a href="/" class="btn btn-ghost btn-sm"><svg class="ico ico-sm"><use href="/assets/icons/sprite.svg#store"/></svg>Ver tienda</a>
+      <button type="button" class="icon-btn" id="theme-toggle" aria-label="Cambiar tema"><svg class="ico" id="theme-ico"><use href="/assets/icons/sprite.svg#moon"/></svg></button>
+      <button type="button" class="icon-btn" id="adm-logout" aria-label="Cerrar sesión"><svg class="ico"><use href="/assets/icons/sprite.svg#log-out"/></svg></button>
+    </div>
+  </aside>
+
+  <main class="adm-main" id="main">
+    <div id="gate" class="empty"><svg class="ico ico-lg"><use href="/assets/icons/sprite.svg#shield-check"/></svg><h3>Verificando acceso…</h3></div>
+
+    <div id="adm-body" hidden>
+      <section data-section="resumen" hidden>
+        <h1 class="adm-title">Resumen</h1>
+        <div class="stats" id="stats"></div>
+        <div class="adm-cols">
+          <div class="panel"><h2>Pedidos de los últimos 14 días</h2><div id="chart"></div></div>
+          <div class="panel"><h2>Estado de los pedidos</h2><div id="by-status"></div><h2 class="mt">Más vendidos</h2><div id="top"></div></div>
+        </div>
+      </section>
+
+      <section data-section="pedidos" hidden>
+        <div class="adm-head"><h1 class="adm-title">Pedidos</h1></div>
+        <div class="adm-tools">
+          <input class="input" id="o-q" type="search" placeholder="Buscar por pedido, cliente o ID de jugador" aria-label="Buscar pedidos" />
+          <select class="select" id="o-status" aria-label="Filtrar por estado"><option value="">Todos los estados</option><option value="pending">Pendientes</option><option value="processing">En proceso</option><option value="completed">Completados</option><option value="cancelled">Cancelados</option></select>
+        </div>
+        <div class="table-wrap"><table class="table"><thead><tr><th>Pedido</th><th>Cliente</th><th>Productos</th><th>Total</th><th>Estado</th><th>Fecha</th><th></th></tr></thead><tbody id="o-body"></tbody></table></div>
+        <div class="center mt"><button type="button" class="btn btn-outline" id="o-more" hidden>Cargar más</button></div>
+      </section>
+
+      <section data-section="productos" hidden>
+        <div class="adm-head"><h1 class="adm-title">Productos</h1><button type="button" class="btn btn-primary" id="p-new">Nuevo producto</button></div>
+        <div class="adm-tools">
+          <input class="input" id="p-q" type="search" placeholder="Buscar producto" aria-label="Buscar producto" />
+          <select class="select" id="p-cat" aria-label="Filtrar por categoría"></select>
+        </div>
+        <div class="table-wrap"><table class="table"><thead><tr><th>Producto</th><th>Categoría</th><th>Precio</th><th>Datos que pide</th><th>Visible</th><th></th></tr></thead><tbody id="p-body"></tbody></table></div>
+      </section>
+
+      <section data-section="categorias" hidden>
+        <div class="adm-head"><h1 class="adm-title">Categorías</h1><button type="button" class="btn btn-primary" id="c-new">Nueva categoría</button></div>
+        <div class="table-wrap"><table class="table"><thead><tr><th>Categoría</th><th>Grupo</th><th>Productos</th><th>Orden</th><th>Visible</th><th></th></tr></thead><tbody id="c-body"></tbody></table></div>
+      </section>
+
+      <section data-section="usuarios" hidden>
+        <div class="adm-head"><h1 class="adm-title">Usuarios</h1></div>
+        <div class="table-wrap"><table class="table"><thead><tr><th>Nombre</th><th>Correo</th><th>Pedidos</th><th>Alta</th><th>Rol</th><th></th></tr></thead><tbody id="u-body"></tbody></table></div>
+      </section>
+
+      <section data-section="actividad" hidden>
+        <div class="adm-head"><h1 class="adm-title">Actividad del panel</h1></div>
+        <div class="table-wrap"><table class="table"><thead><tr><th>Cuándo</th><th>Quién</th><th>Acción</th><th>Detalle</th></tr></thead><tbody id="a-body"></tbody></table></div>
+      </section>
+    </div>
+  </main>
+</div>
+
+<dialog id="dlg" aria-labelledby="dlg-title">
+  <div class="dlg-head"><h2 id="dlg-title"></h2><button type="button" class="icon-btn" data-close aria-label="Cerrar"><svg class="ico"><use href="/assets/icons/sprite.svg#x"/></svg></button></div>
+  <div class="dlg-body" id="dlg-body"></div>
+  <div class="dlg-foot" id="dlg-foot"></div>
+</dialog>
+<div class="toasts" id="toasts" aria-live="polite"></div>
+<script src="/js/core.js"></script>
+<script src="/js/admin.js"></script>
+</body>
+</html>

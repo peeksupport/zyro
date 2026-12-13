@@ -1,48 +1,45 @@
 # Zyro Store
 
-Tienda de recargas y gift cards para el cliente.
-
-## Arranque (local o Render)
+Tienda de recargas y gift cards. Node.js 18+, **sin dependencias** (no hace falta `npm install`).
 
 ```bash
-node server.js
+node server.js          # http://localhost:3000
 ```
 
-Abre `http://localhost:3000`
+En desarrollo, el **primer usuario que se registra queda como administrador** (solo fuera de producción).
 
-**No requiere `npm install`.** Solo Node.js 18+.
+## Estructura
 
-## Uso rápido
+```
+server.js        API + servidor de archivos (solo sirve /public)
+public/          todo lo que ve el navegador (HTML, css/, js/, assets/)
+public/partials  cabecera, pie y aviso de cookies compartidos
+data/            catálogo inicial (products.json, categories.json) y datos de la tienda
+```
 
-1. Registrá el **primer usuario** → es **admin** automáticamente.
-2. Catálogo en inicio (API `/api/products`).
-3. Carrito → crear pedido (logueado).
-4. Admin: `/admin.html` (completar pedidos).
+Las páginas no tienen scripts ni estilos en línea (lo exige la política CSP). Para agregar una página,
+usá `<!--@header-->`, `<!--@footer-->` y `<!--@consent-->` como en las demás.
 
-## Render
+## Variables de entorno
 
-1. Repo en GitHub.
-2. New → **Web Service** → runtime Node.
-3. Start: `node server.js`
-4. Env: `JWT_SECRET` (aleatorio largo), `NODE_ENV=production`.
+| Variable | Para qué | Obligatoria |
+|---|---|---|
+| `JWT_SECRET` | Firma de sesiones (32+ caracteres al azar) | En producción |
+| `ADMIN_EMAIL`, `ADMIN_PASSWORD` | Crean el administrador al iniciar (contraseña de 10+ caracteres) | En producción |
+| `NODE_ENV=production` | Cookies `Secure`/`__Host-`, HSTS, redirección a HTTPS | En producción |
+| `TRUST_PROXY=1` | Usar la IP real detrás de Render/proxy para los límites de intentos | En Render |
+| `DATA_DIR` | Carpeta donde guardar usuarios, pedidos y catálogo (un disco persistente) | Recomendada |
 
-O usá el archivo `render.yaml`.
+## Panel de administración (`/admin`)
 
-## Seguridad
+Resumen con gráfico, **pedidos** (ven el ID de jugador a recargar, cambian estado y escriben el código de
+una gift card para el cliente), **productos** y **categorías** (crear, editar, ocultar, eliminar),
+usuarios (dar/quitar admin) y registro de actividad.
 
-- CSP, X-Frame-Options, nosniff, HSTS en producción
-- Rate limit (API + login/register)
-- Contraseñas con scrypt
-- Tokens HMAC firmados (8 h) + cookie HttpOnly
-- Sanitización de inputs y límite de body
-- Path traversal bloqueado en estáticos
+## Importante antes de vender
 
-## Limitaciones actuales
-
-- Datos en JSON en disco (para producción: Postgres/Redis).
-- Pagos PIX/Mercado Pago aún no integrados (pedidos quedan `pending`).
-- Un solo proceso (escalar con DB externa).
-
-## Entrega al cliente
-
-Pasale el ZIP de esta carpeta y este README. Él configura dominio, secreto JWT y, si quiere, base de datos y pasarela de pagos.
+- **Los datos se guardan en archivos JSON.** En Render con plan *free* el disco se borra en cada deploy:
+  usá un plan con Disk (`DATA_DIR=/var/data`) o migrá a una base de datos antes de recibir pedidos reales.
+- **No hay pasarela de pagos**: los pedidos quedan en estado *pendiente* y los completa un administrador a mano.
+- Falta publicar un **canal de contacto de soporte** en `public/soporte.html` y los datos del responsable en la política de privacidad.
+- Las tipografías vienen de Google Fonts (está declarado en la página de cookies).

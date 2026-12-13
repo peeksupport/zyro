@@ -2,11 +2,24 @@ services:
   - type: web
     name: zyro-store
     runtime: node
-    plan: free
+    plan: free            # En "free" el disco es efímero: los pedidos y usuarios se borran en cada deploy.
     buildCommand: "echo no-build"
     startCommand: node server.js
+    healthCheckPath: /api/health
     envVars:
       - key: NODE_ENV
         value: production
+      - key: TRUST_PROXY
+        value: "1"
       - key: JWT_SECRET
         generateValue: true
+      - key: ADMIN_EMAIL        # correo del administrador (se crea al iniciar)
+        sync: false
+      - key: ADMIN_PASSWORD     # mínimo 10 caracteres
+        sync: false
+    # Para conservar datos: plan de pago + disco, y descomentar estas líneas
+    # (y agregar DATA_DIR=/var/data en envVars):
+    # disk:
+    #   name: zyro-data
+    #   mountPath: /var/data
+    #   sizeGB: 1

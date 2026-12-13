@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="light">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Entrar — Zyro Store</title>
+<meta name="description" content="Entrá a tu cuenta" />
+<meta name="theme-color" content="#3646ff" />
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="/css/styles.css" />
+<script src="/js/theme-init.js"></script>
+</head>
+<body data-nav="" data-page="auth">
+<!--@header-->
+<main id="main">
+<div class="auth"><div class="auth-card">
+  <h1>Entrar</h1><p class="sub">Para ver tus pedidos y confirmar compras.</p>
+  <form id="login-form" novalidate>
+    <div class="form-error" id="form-error" role="alert" hidden></div>
+    <div class="field"><label for="email">Correo</label><input class="input" id="email" type="email" required autocomplete="email" maxlength="120" /></div>
+    <div class="field"><label for="password">Contraseña</label>
+      <div class="pw"><input class="input" id="password" type="password" required autocomplete="current-password" maxlength="128" /><button type="button" class="toggle-pw" aria-label="Mostrar contraseña"><svg class="ico"><use href="/assets/icons/sprite.svg#eye"/></svg></button></div></div>
+    <button class="btn btn-primary btn-block" id="submit" type="submit">Entrar</button>
+  </form>
+  <p class="foot">¿No tenés cuenta? <a href="/register" id="to-register">Creala acá</a></p>
+</div></div>
+</main>
+<!--@footer-->
+<!--@consent-->
+<script src="/js/match.js"></script>
+<script src="/js/core.js"></script>
+<script src="/js/search.js"></script>
+<script src="/js/auth.js"></script>
+</body>
+</html>

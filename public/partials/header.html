@@ -1,0 +1,54 @@
+<a class="sr-only" href="#main">Saltar al contenido</a>
+<header class="header" id="header">
+  <div class="container header-inner">
+    <button type="button" class="icon-btn menu-toggle" id="menu-open" aria-label="Abrir menú"><svg class="ico"><use href="/assets/icons/sprite.svg#menu"/></svg></button>
+    <a href="/" class="logo" aria-label="Zyro Store, inicio">
+      <span class="logo-mark"><svg viewBox="0 0 24 24" fill="none" stroke="#ffc93c" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6h12L8 18h12"/></svg></span>zyro
+    </a>
+
+    <form class="search" id="search" role="search" action="/" method="get" autocomplete="off">
+      <div class="search-field">
+        <svg class="ico"><use href="/assets/icons/sprite.svg#search"/></svg>
+        <input id="q" name="q" type="search" placeholder="Buscá Free Fire, Robux, Steam…" aria-label="Buscar productos"
+               role="combobox" aria-expanded="false" aria-controls="suggest" aria-autocomplete="list" maxlength="60" />
+        <kbd>/</kbd>
+        <button type="button" class="search-clear" id="search-clear" aria-label="Borrar búsqueda"><svg class="ico-sm ico"><use href="/assets/icons/sprite.svg#x"/></svg></button>
+      </div>
+      <div class="suggest" id="suggest" role="listbox" hidden></div>
+    </form>
+
+    <div class="header-actions">
+      <button type="button" class="icon-btn search-toggle" id="search-toggle" aria-label="Buscar"><svg class="ico"><use href="/assets/icons/sprite.svg#search"/></svg></button>
+      <button type="button" class="icon-btn" id="theme-toggle" aria-label="Cambiar tema"><svg class="ico" id="theme-ico"><use href="/assets/icons/sprite.svg#moon"/></svg></button>
+      <a class="icon-btn" href="/?fav=1#catalogo" aria-label="Favoritos"><svg class="ico"><use href="/assets/icons/sprite.svg#heart"/></svg><span class="count" id="fav-count" hidden></span></a>
+      <a class="icon-btn" href="/carrito" aria-label="Carrito"><svg class="ico"><use href="/assets/icons/sprite.svg#shopping-cart"/></svg><span class="count" id="cart-count" hidden></span></a>
+      <div class="account-links" id="account-links">
+        <a href="/login" class="btn btn-ghost btn-sm">Entrar</a>
+        <a href="/register" class="btn btn-primary btn-sm">Crear cuenta</a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<nav class="subnav" aria-label="Categorías">
+  <div class="container subnav-inner" id="subnav">
+    <a href="/" data-nav="all">Todo</a>
+    <a href="/?group=games#catalogo" data-nav="games">Juegos</a>
+    <a href="/?group=giftcards#catalogo" data-nav="giftcards">Gift cards</a>
+    <a href="/?group=topups#catalogo" data-nav="topups">Recargas</a>
+    <a href="/soporte" data-nav="soporte">Ayuda</a>
+  </div>
+</nav>
+
+<div class="drawer" id="drawer" aria-hidden="true">
+  <div class="drawer-top">
+    <a href="/" class="logo"><span class="logo-mark"><svg viewBox="0 0 24 24" fill="none" stroke="#ffc93c" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6h12L8 18h12"/></svg></span>zyro</a>
+    <button type="button" class="icon-btn" id="menu-close" aria-label="Cerrar menú"><svg class="ico"><use href="/assets/icons/sprite.svg#x"/></svg></button>
+  </div>
+  <a href="/?group=games#catalogo"><svg class="ico"><use href="/assets/icons/sprite.svg#games"/></svg>Juegos</a>
+  <a href="/?group=giftcards#catalogo"><svg class="ico"><use href="/assets/icons/sprite.svg#giftcards"/></svg>Gift cards</a>
+  <a href="/?group=topups#catalogo"><svg class="ico"><use href="/assets/icons/sprite.svg#topups"/></svg>Recargas</a>
+  <a href="/carrito"><svg class="ico"><use href="/assets/icons/sprite.svg#shopping-cart"/></svg>Carrito</a>
+  <a href="/soporte"><svg class="ico"><use href="/assets/icons/sprite.svg#headset"/></svg>Ayuda</a>
+  <span id="drawer-account"><a href="/login"><svg class="ico"><use href="/assets/icons/sprite.svg#user"/></svg>Entrar</a><a href="/register"><svg class="ico"><use href="/assets/icons/sprite.svg#sparkles"/></svg>Crear cuenta</a></span>
+</div>

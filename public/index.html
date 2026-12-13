@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="light">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Zyro Store — Recargas y gift cards para tus juegos</title>
+<meta name="description" content="Recargas de Free Fire, COD Mobile, Roblox y Minecraft, y gift cards de Steam, PlayStation, Nintendo y Google Play." />
+<meta name="theme-color" content="#3646ff" />
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="/css/styles.css" />
+<script src="/js/theme-init.js"></script>
+</head>
+<body data-nav="all" data-page="home">
+<!--@header-->
+<main id="main">
+<section class="hero">
+  <div class="container hero-grid">
+    <div>
+      <h1>Recargas y gift cards para tus juegos</h1>
+      <p class="hero-lead">Elegí el juego, escribí tu ID y confirmá. Seguís el estado de cada pedido desde tu cuenta.</p>
+      <form class="hero-search" id="hero-search" role="search" autocomplete="off">
+        <svg class="ico"><use href="/assets/icons/sprite.svg#search"/></svg>
+        <input id="hq" type="search" placeholder="¿Qué querés recargar?" aria-label="Buscar productos" maxlength="60" role="combobox" aria-expanded="false" aria-controls="hero-suggest" aria-autocomplete="list" />
+        <button class="btn btn-primary" type="submit">Buscar</button>
+        <div class="suggest" id="hero-suggest" role="listbox" hidden></div>
+      </form>
+      <div class="hero-quick" id="hero-quick" aria-label="Juegos populares"></div>
+    </div>
+    <div class="deal" id="deal" aria-label="Productos destacados"></div>
+  </div>
+</section>
+
+<section class="section" id="juegos">
+  <div class="container">
+    <div class="section-head"><div><h2>Elegí tu juego o tarjeta</h2><p>Tocá uno para ver solo sus productos.</p></div></div>
+    <div class="rail" id="rail" role="group" aria-label="Categorías"></div>
+  </div>
+</section>
+
+<section class="section" id="catalogo">
+  <div class="container">
+    <div class="section-head"><h2 id="catalog-title">Productos</h2></div>
+    <div class="toolbar">
+      <div class="seg" id="groups" role="group" aria-label="Tipo de producto"></div>
+      <span class="result-count" id="count" aria-live="polite"></span>
+      <select class="select spacer" id="sort" aria-label="Ordenar productos">
+        <option value="rel">Destacados primero</option>
+        <option value="price-asc">Menor precio</option>
+        <option value="price-desc">Mayor precio</option>
+      </select>
+    </div>
+    <div class="filters" id="filters"></div>
+    <div id="grid" class="grid" aria-live="polite"><div class="voucher is-skel"><div class="skel sk-tile"></div><div class="skel sk-line w50"></div><div class="skel sk-line w90"></div><div class="skel sk-gap"></div></div><div class="voucher is-skel"><div class="skel sk-tile"></div><div class="skel sk-line w50"></div><div class="skel sk-line w90"></div><div class="skel sk-gap"></div></div><div class="voucher is-skel"><div class="skel sk-tile"></div><div class="skel sk-line w50"></div><div class="skel sk-line w90"></div><div class="skel sk-gap"></div></div><div class="voucher is-skel"><div class="skel sk-tile"></div><div class="skel sk-line w50"></div><div class="skel sk-line w90"></div><div class="skel sk-gap"></div></div><div class="voucher is-skel"><div class="skel sk-tile"></div><div class="skel sk-line w50"></div><div class="skel sk-line w90"></div><div class="skel sk-gap"></div></div><div class="voucher is-skel"><div class="skel sk-tile"></div><div class="skel sk-line w50"></div><div class="skel sk-line w90"></div><div class="skel sk-gap"></div></div><div class="voucher is-skel"><div class="skel sk-tile"></div><div class="skel sk-line w50"></div><div class="skel sk-line w90"></div><div class="skel sk-gap"></div></div><div class="voucher is-skel"><div class="skel sk-tile"></div><div class="skel sk-line w50"></div><div class="skel sk-line w90"></div><div class="skel sk-gap"></div></div></div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-head"><h2>Cómo funciona</h2></div>
+    <ol class="steps">
+      <li class="step"><div class="step-n">1</div><h3>Elegís el producto</h3><p>Recarga, gift card o saldo. Te pedimos solo el dato que haga falta: un ID, un usuario o un correo.</p></li>
+      <li class="step"><div class="step-n">2</div><h3>Confirmás el pedido</h3><p>Ves el total y tus datos antes de confirmar. Nunca te pedimos la contraseña de tu juego.</p></li>
+      <li class="step"><div class="step-n">3</div><h3>Lo seguís desde tu cuenta</h3><p>En «Mis pedidos» ves el estado, y los códigos aparecen ahí cuando están listos.</p></li>
+    </ol>
+    <p class="help-strip">¿Algo no sale como esperabas? <a href="/soporte">Mirá la ayuda</a></p>
+  </div>
+</section>
+</main>
+<!--@footer-->
+<!--@consent-->
+<script src="/js/match.js"></script>
+<script src="/js/core.js"></script>
+<script src="/js/search.js"></script>
+<script src="/js/home.js"></script>
+</body>
+</html>
