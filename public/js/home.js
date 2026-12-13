@@ -123,6 +123,136 @@
     sync();
   }
 
+  var promoTimer = null;
+  var promoIndex = 0;
+
+  function renderPromoSlider() {
+    var box = $("#promo-slider");
+    var track = $("#promo-track");
+    var dots = $("#promo-dots");
+    if (!box || !track) return;
+    // Destacados + con badge/oferta; si hay pocos, rellena con los primeros del catálogo
+    var list = data.products.filter(function (p) {
+      return p.featured || p.badge || p.oldPrice;
+    });
+    if (list.length < 2) {
+      list = data.products.slice().sort(function (a, b) {
+        return (b.featured ? 1 : 0) - (a.featured ? 1 : 0) || a.order - b.order;
+      }).slice(0, 6);
+    } else {
+      list = list.slice(0, 8);
+    }
+    if (!list.length) { box.hidden = true; return; }
+    box.hidden = false;
+    track.innerHTML = list.map(function (p) {
+      var c = data.catById[p.category];
+      var badge = p.badge ? '<span class="badge" style="margin-left:6px">' + ZY.esc(p.badge) + "</span>" : "";
+      return '<a class="promo-slide" href="/producto?id=' + encodeURIComponent(p.id) + '">' +
+        ZY.tile(c) +
+        '<span class="promo-body"><strong>' + ZY.esc(p.name) + badge + "</strong>" +
+        "<span>" + ZY.esc(c ? c.name : "") + (p.oldPrice ? " · antes " + ZY.price(p.oldPrice) : "") + "</span></span>" +
+        '<span class="promo-price">' + ZY.price(p.price) + "</span></a>";
+    }).join("");
+    dots.innerHTML = list.map(function (_, i) {
+      return '<button type="button" role="tab" aria-label="Oferta ' + (i + 1) + '" aria-selected="' + (i === 0) + '" data-promo="' + i + '"></button>';
+    }).join("");
+    promoIndex = 0;
+    function go(i) {
+      promoIndex = (i + list.length) % list.length;
+      track.style.transform = "translateX(-" + promoIndex * 100 + "%)";
+      Array.prototype.forEach.call(dots.children, function (d, j) {
+        d.setAttribute("aria-selected", String(j === promoIndex));
+      });
+    }
+    dots.onclick = function (e) {
+      var b = e.target.closest("[data-promo]");
+      if (!b) return;
+      go(+b.getAttribute("data-promo"));
+      restart();
+    };
+    function restart() {
+      clearInterval(promoTimer);
+      promoTimer = setInterval(function () { go(promoIndex + 1); }, 4200);
+    }
+    // pausa al interactuar / pestaña oculta
+    box.addEventListener("mouseenter", function () { clearInterval(promoTimer); });
+    box.addEventListener("mouseleave", restart);
+    document.addEventListener("visibilitychange", function () {
+      if (document.hidden) clearInterval(promoTimer); else restart();
+    });
+    go(0);
+    restart();
+    ZY.paint(box);
+  }
+
+  function renderPlatformSlider() {
+    var track = $("#platform-track");
+    if (!track) return;
+
+    // Mensajes de marketing por plataforma (ventana comercial)
+    var HOOKS = {
+      steam: "Llevá tu Gift Card Steam",
+      nintendo: "Saldo para la eShop",
+      playstation: "Crédito PSN al instante",
+      "play-store": "Google Play desde",
+      roblox: "Robux para tu cuenta",
+      tigo: "Recargá tu línea Tigo",
+      bigo: "Diamantes Bigo Live",
+      minecraft: "Minecraft Java y Bedrock",
+      "free-fire": "Diamantes Free Fire",
+      "cod-mobile": "CP para COD Mobile",
+      "blood-strike": "Monedas Blood Strike"
+    };
+
+    function minPrice(catId) {
+      var min = null;
+      data.products.forEach(function (p) {
+        if (p.category !== catId) return;
+        if (min === null || p.price < min) min = p.price;
+      });
+      return min;
+    }
+
+    var plats = data.categories
+      .filter(function (c) { return c.group === "giftcards" || c.group === "topups" || c.id === "roblox"; })
+      .slice()
+      .sort(function (a, b) {
+        var ma = minPrice(a.id), mb = minPrice(b.id);
+        // más productos primero, luego más barato de entrada
+        return (b.count || 0) - (a.count || 0) || (ma || 9e9) - (mb || 9e9);
+      });
+    if (plats.length < 3) {
+      plats = data.categories.slice().sort(function (a, b) { return (b.count || 0) - (a.count || 0); });
+    }
+
+    track.innerHTML = plats.map(function (c) {
+      var brand = { "free-fire": 1, "cod-mobile": 1, "blood-strike": 1 };
+      var icon = brand[c.id]
+        ? '<img src="/assets/icons/brands/' + ZY.esc(c.id) + '.png" alt="" width="44" height="44" />'
+        : '<svg class="glyph" aria-hidden="true"><use href="/assets/icons/sprite.svg#' + ZY.esc(c.glyph) + '"/></svg>';
+      var from = minPrice(c.id);
+      var hook = HOOKS[c.id] || ("Productos de " + c.name);
+      var priceLine = from != null
+        ? '<span class="plat-from">desde <strong>' + ZY.price(from) + "</strong></span>"
+        : '<span class="plat-from">Ver opciones</span>';
+      return '<a class="plat-card" href="/?cat=' + encodeURIComponent(c.id) + '#catalogo">' +
+        '<span class="plat-icon" data-tile="' + ZY.esc(c.color) + '">' + icon + "</span>" +
+        '<span class="plat-name">' + ZY.esc(c.name) + "</span>" +
+        '<span class="plat-hook">' + ZY.esc(hook) + "</span>" +
+        priceLine +
+        "</a>";
+    }).join("");
+    ZY.paint(track);
+
+    var scroller = track;
+    var prev = $("#plat-prev"), next = $("#plat-next");
+    function scrollByDir(dir) {
+      scroller.scrollBy({ left: dir * Math.min(320, scroller.clientWidth * 0.85), behavior: "smooth" });
+    }
+    if (prev) prev.onclick = function () { scrollByDir(-1); };
+    if (next) next.onclick = function () { scrollByDir(1); };
+  }
+
   function renderHero() {
     var feat = data.products.filter(function (p) { return p.featured; }).slice(0, 3);
     var deal = $("#deal");
@@ -132,11 +262,14 @@
         return '<a class="ticket" href="/producto?id=' + encodeURIComponent(p.id) + '">' + ZY.tile(c) +
           '<span class="ticket-name">' + ZY.esc(p.name) + "<small>" + ZY.esc(c.name) + '</small></span><span class="ticket-price">' + ZY.price(p.price) + "</span></a>";
       }).join("");
-    } else deal.hidden = true;
+    } else if (deal) deal.hidden = true;
     $("#hero-quick").innerHTML = data.categories.filter(function (c) { return c.group === "games"; }).slice(0, 5).map(function (c) {
       return '<button type="button" class="chip" data-cat-chip="' + c.id + '">' + ZY.tile(c) + ZY.esc(c.name) + "</button>";
     }).join("");
-    ZY.paint($("#hero-quick")); ZY.paint(deal);
+    ZY.paint($("#hero-quick"));
+    if (deal) ZY.paint(deal);
+    renderPromoSlider();
+    renderPlatformSlider();
   }
 
   ZY.ready(function () {

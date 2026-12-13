@@ -22,14 +22,39 @@
       <h1>Recargas y gift cards para tus juegos</h1>
       <p class="hero-lead">Elegí el juego, escribí tu ID y confirmá. Seguís el estado de cada pedido desde tu cuenta.</p>
       <form class="hero-search" id="hero-search" role="search" autocomplete="off">
-        <svg class="ico"><use href="/assets/icons/sprite.svg#search"/></svg>
-        <input id="hq" type="search" placeholder="¿Qué querés recargar?" aria-label="Buscar productos" maxlength="60" role="combobox" aria-expanded="false" aria-controls="hero-suggest" aria-autocomplete="list" />
-        <button class="btn btn-primary" type="submit">Buscar</button>
+        <div class="hero-search-field">
+          <svg class="ico" aria-hidden="true"><use href="/assets/icons/sprite.svg#search"/></svg>
+          <input id="hq" type="search" placeholder="¿Qué querés recargar?" aria-label="Buscar productos" maxlength="60" role="combobox" aria-expanded="false" aria-controls="hero-suggest" aria-autocomplete="list" />
+          <button class="btn btn-primary" type="submit">Buscar</button>
+        </div>
         <div class="suggest" id="hero-suggest" role="listbox" hidden></div>
       </form>
       <div class="hero-quick" id="hero-quick" aria-label="Juegos populares"></div>
+
+      <!-- Slider automático: ofertas / destacados -->
+      <div class="promo-slider" id="promo-slider" aria-roledescription="carrusel" aria-label="Ofertas y destacados" hidden>
+        <div class="promo-track" id="promo-track"></div>
+        <div class="promo-dots" id="promo-dots" role="tablist" aria-label="Diapositivas"></div>
+      </div>
     </div>
     <div class="deal" id="deal" aria-label="Productos destacados"></div>
+  </div>
+</section>
+
+<!-- Plataformas más compradas -->
+<section class="section section-tight" id="plataformas">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <h2>Más compradas</h2>
+        <p>Gift cards y recargas con precio de entrada.</p>
+      </div>
+    </div>
+    <div class="platform-slider" id="platform-slider" aria-label="Plataformas populares">
+      <button type="button" class="plat-nav plat-prev" id="plat-prev" aria-label="Anterior"><svg class="ico"><use href="/assets/icons/sprite.svg#chevron-down"/></svg></button>
+      <div class="platform-track" id="platform-track"></div>
+      <button type="button" class="plat-nav plat-next" id="plat-next" aria-label="Siguiente"><svg class="ico"><use href="/assets/icons/sprite.svg#chevron-down"/></svg></button>
+    </div>
   </div>
 </section>
 
