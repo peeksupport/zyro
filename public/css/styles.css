@@ -1090,3 +1090,123 @@ input[type="search"]::-webkit-search-cancel-button, input[type="search"]::-webki
   .seg button { padding: 0 6px; font-size: 0.8rem; }
   .footer li a, .footer li button { font-size: 0.82rem; }
 }
+
+/* ───── Categorías estilo store (Juegos / Gift Cards / Otros) ───── */
+.cat-browse { padding-top: 8px; }
+.cat-block { margin-bottom: 28px; }
+.cat-block-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+.cat-block-head h2 {
+  font-size: clamp(1.35rem, 3.5vw, 1.75rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  margin: 0;
+}
+.cat-see-all {
+  flex-shrink: 0;
+  font-weight: 700;
+  font-size: 0.92rem;
+  color: var(--cobalt-text);
+  white-space: nowrap;
+}
+.cat-see-all:hover { text-decoration: underline; }
+
+.cat-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px 10px;
+}
+.cat-tile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  text-align: center;
+  min-width: 0;
+  text-decoration: none;
+  color: inherit;
+  -webkit-tap-highlight-color: transparent;
+}
+.cat-tile-art {
+  width: 100%;
+  aspect-ratio: 1;
+  border-radius: 16px;
+  overflow: hidden;
+  background: var(--raised);
+  border: 1px solid var(--line);
+  display: grid;
+  place-items: center;
+  transition: transform 0.2s var(--ease), box-shadow 0.2s var(--ease), border-color 0.2s;
+}
+.cat-tile-art img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.cat-tile-glyph {
+  width: 100%;
+  height: 100%;
+  display: grid;
+  place-items: center;
+  background: var(--tile, var(--raised));
+  color: #fff;
+}
+.cat-tile-glyph .glyph {
+  width: 42%;
+  height: 42%;
+  min-width: 28px;
+  min-height: 28px;
+}
+.cat-tile-label {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  line-height: 1.2;
+  color: var(--ink-2);
+  max-width: 100%;
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+.cat-tile:hover .cat-tile-art,
+.cat-tile:active .cat-tile-art {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px -10px rgba(0,0,0,.35);
+  border-color: var(--line-strong);
+}
+.cat-tile:active .cat-tile-art { transform: scale(0.97); }
+
+@media (max-width: 760px) {
+  .cat-grid {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px 8px;
+  }
+  .cat-tile-art { border-radius: 14px; }
+  .cat-tile-label { font-size: 0.62rem; }
+  .cat-block { margin-bottom: 22px; }
+  .cat-block-head { margin-bottom: 10px; }
+  .cat-block-head h2 { font-size: 1.25rem; }
+  .cat-see-all { font-size: 0.85rem; }
+}
+@media (max-width: 360px) {
+  .cat-tile-label { font-size: 0.58rem; }
+  .cat-grid { gap: 8px 6px; }
+}
+@media (min-width: 900px) {
+  .cat-grid {
+    grid-template-columns: repeat(6, 1fr);
+    gap: 16px 14px;
+  }
+  .cat-tile-label { font-size: 0.8rem; }
+}
+
+/* Legacy rail hide if still present */
+#rail { display: none !important; }

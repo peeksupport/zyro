@@ -47,17 +47,45 @@
     }).join("");
   }
   function renderRail() {
-    $("#rail").innerHTML = data.categories.map(function (c) {
+    var host = $("#cat-sections");
+    if (!host) return;
+
+    var SECTIONS = [
+      { id: "games", title: "Juegos", group: "games" },
+      { id: "giftcards", title: "Gift Cards", group: "giftcards" },
+      { id: "topups", title: "Otros", group: "topups" }
+    ];
+
+    function catIcon(c) {
       var brand = { "free-fire": 1, "cod-mobile": 1, "blood-strike": 1 };
-      var icon = brand[c.id]
-        ? '<img class="glyph-img" src="/assets/icons/brands/' + ZY.esc(c.id) + '.png" alt="" width="28" height="28" />'
-        : '<svg class="glyph" aria-hidden="true"><use href="/assets/icons/sprite.svg#' + ZY.esc(c.glyph) + '"/></svg>';
-      return '<button type="button" class="cat" data-tile="' + ZY.esc(c.color) + '" data-cat="' + c.id + '" aria-pressed="' + (state.cat === c.id) + '">' +
-        icon +
-        '<span class="cat-name">' + ZY.esc(c.name) + '<span class="cat-count">' + c.count + (c.count === 1 ? " producto" : " productos") + "</span></span></button>";
+      if (brand[c.id]) {
+        return '<img src="/assets/icons/brands/' + ZY.esc(c.id) + '.png" alt="" loading="lazy" width="96" height="96" />';
+      }
+      return '<span class="cat-tile-glyph" data-tile="' + ZY.esc(c.color) + '"><svg class="glyph" aria-hidden="true"><use href="/assets/icons/sprite.svg#' + ZY.esc(c.glyph) + '"/></svg></span>';
+    }
+
+    host.innerHTML = SECTIONS.map(function (sec) {
+      var cats = data.categories.filter(function (c) { return c.group === sec.group; });
+      if (!cats.length) return "";
+      var tiles = cats.map(function (c) {
+        return '<a class="cat-tile" href="/?cat=' + encodeURIComponent(c.id) + '#catalogo" data-cat="' + ZY.esc(c.id) + '">' +
+          '<span class="cat-tile-art">' + catIcon(c) + "</span>" +
+          '<span class="cat-tile-label">' + ZY.esc(c.name) + "</span>" +
+          "</a>";
+      }).join("");
+      return '<div class="cat-block" id="sec-' + sec.id + '">' +
+        '<div class="cat-block-head">' +
+          "<h2>" + ZY.esc(sec.title) + "</h2>" +
+          '<a class="cat-see-all" href="/?group=' + encodeURIComponent(sec.group) + '#catalogo">Ver todo <span aria-hidden="true">→</span></a>' +
+        "</div>" +
+        '<div class="cat-grid" role="list">' + tiles + "</div>" +
+        "</div>";
     }).join("");
-    ZY.paint($("#rail"));
+
+    ZY.paint(host);
   }
+
+
   function renderFilters(n) {
     var pills = [];
     function pill(label, key) {
@@ -292,7 +320,7 @@
       if ((t = e.target.closest("[data-group]"))) { set({ group: t.getAttribute("data-group"), cat: "", fav: false }); return; }
       if ((t = e.target.closest("[data-cat]"))) {
         var id = t.getAttribute("data-cat");
-        set({ cat: state.cat === id ? "" : id, group: "", fav: false });
+        set({ cat: id, group: "", q: "", fav: false });
         if (state.cat) $("#catalogo").scrollIntoView({ behavior: "smooth" });
         return;
       }
